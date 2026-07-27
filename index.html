@@ -107,9 +107,11 @@
         }
 
         .hamburger {
+            --gap: 5px;
+            --height: 2px;
             display: none;
             flex-direction: column;
-            gap: 5px;
+            gap: var(--gap);
             cursor: pointer;
             background: none;
             border: none;
@@ -118,19 +120,19 @@
 
         .hamburger span {
             width: 25px;
-            height: 2px;
+            height: var(--height);
             background: var(--primary);
             transition: 0.2s;
         }
 
         .hamburger.active span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
+            transform: translateY(calc(var(--gap) + var(--height))) rotate(45deg);
         }
         .hamburger.active span:nth-child(2) {
             opacity: 0;
         }
         .hamburger.active span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
+            transform: translateY(calc((var(--gap) + var(--height)) * -1)) rotate(-45deg);
         }
 
         /* hero */
@@ -781,12 +783,6 @@
 
     hamburger.addEventListener('click', toggleMenu);
     
-    hamburger.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleMenu();
-        }
-    });
 
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
@@ -804,17 +800,17 @@
         threshold: 0.15
     };
     
-    const observer = new IntersectionObserver((entries, obs) => {
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                obs.unobserve(entry.target);
+                observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
     
     document.querySelectorAll('.fade-in').forEach(section => {
-        observer.observe(section);
+        sectionObserver.observe(section);
     });
 
 </script>

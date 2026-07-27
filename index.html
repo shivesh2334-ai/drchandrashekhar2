@@ -584,6 +584,14 @@
             }
         }
     
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+        
         /* Fade-in animations */
         .fade-in {
             opacity: 0;
@@ -611,7 +619,7 @@
             <li><a href="#book-appointment">Contact</a></li>
             <li><a href="#talk-to-us" class="btn-talk">Talk to Us</a></li>
         </ul>
-        <div class="hamburger" id="hamburger" aria-label="Toggle navigation" role="button" tabindex="0">
+        <div class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" role="button" tabindex="0">
             <span></span>
             <span></span>
             <span></span>
@@ -762,21 +770,28 @@
 <script>
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
+    function toggleMenu() {
+        const isActive = navLinks.classList.toggle('active');
         hamburger.classList.toggle('active');
-    });
+        hamburger.setAttribute('aria-expanded', isActive);
+        hamburger.setAttribute('aria-label', isActive ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    
     hamburger.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            navLinks.classList.toggle('active');
-            hamburger.classList.toggle('active');
+            toggleMenu();
         }
     });
+
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('active');
             hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Open navigation menu');
         });
     });
 

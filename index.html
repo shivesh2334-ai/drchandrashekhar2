@@ -608,7 +608,7 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#services">Services</a></li>
-            <li><a href="#Book Appointment">Contact</a></li>
+            <li><a href="#book-appointment">Contact</a></li>
             <li><a href="#talk-to-us" class="btn-talk">Talk to Us</a></li>
         </ul>
         <div class="hamburger" id="hamburger" aria-label="Toggle navigation" role="button" tabindex="0">
@@ -699,7 +699,7 @@
     </div>
 </section>
 
-<section id="Book Appointment" class="Book Appointment fade-in">
+<section id="book-appointment" class="book-appointment fade-in">
     <div class="container">
         <div class="section-header">
             <h2>Talk to Us</h2>
@@ -723,7 +723,7 @@
     </div>
 </section>
 
-<section id="Visit Clinic" class="Visit Clinic fade-in">
+<section id="visit-clinic" class="visit-clinic fade-in">
     <div class="container">
         <div class="section-header">
             <h2>Contact Us</h2>
@@ -766,6 +766,13 @@
         navLinks.classList.toggle('active');
         hamburger.classList.toggle('active');
     });
+    hamburger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+    });
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('active');
@@ -780,11 +787,11 @@
         threshold: 0.15
     };
     
-    const observer = new IntersectionObserver((entries, observer) => {
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
+                obs.unobserve(entry.target);
             }
         });
     }, observerOptions);

@@ -111,6 +111,16 @@
             flex-direction: column;
             gap: 5px;
             cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--primary);
+            transition: 0.2s;
         }
 
         .hamburger.active span:nth-child(1) {
@@ -121,13 +131,6 @@
         }
         .hamburger.active span:nth-child(3) {
             transform: translateY(-7px) rotate(-45deg);
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 2px;
-            background: var(--primary);
-            transition: 0.2s;
         }
 
         /* hero */
@@ -596,9 +599,9 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .fade-in {
-                transition: none !important;
-                transform: none !important;
-                opacity: 1 !important;
+                transition: none;
+                transform: none;
+                opacity: 1;
             }
         }
     </style>
@@ -618,11 +621,11 @@
             <li><a href="#book-appointment">Contact</a></li>
             <li><a href="#talk-to-us" class="btn-talk">Talk to Us</a></li>
         </ul>
-        <div class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" role="button" tabindex="0">
+        <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
-        </div>
+        </button>
     </div>
 </nav>
 

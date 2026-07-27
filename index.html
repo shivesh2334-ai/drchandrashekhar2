@@ -113,6 +113,16 @@
             cursor: pointer;
         }
 
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
         .hamburger span {
             width: 25px;
             height: 2px;
@@ -555,14 +565,34 @@
                 padding: 0 18px;
             }
             .stats {
-                justify-content: space-between;
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
             }
             .contact-card {
                 width: 100%;
             }
-            .hero-buttons .btn {
-                padding: 10px 20px;
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
             }
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 20px;
+            }
+        }
+    
+        /* Fade-in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -581,7 +611,7 @@
             <li><a href="#Book Appointment">Contact</a></li>
             <li><a href="#talk-to-us" class="btn-talk">Talk to Us</a></li>
         </ul>
-        <div class="hamburger" id="hamburger">
+        <div class="hamburger" id="hamburger" aria-label="Toggle navigation" role="button" tabindex="0">
             <span></span>
             <span></span>
             <span></span>
@@ -603,7 +633,7 @@
     </div>
 </section>
 
-<section id="about" class="about">
+<section id="about" class="about fade-in">
     <div class="container">
         <div class="section-header">
             <h2>About Dr. Chandrashekar</h2>
@@ -638,7 +668,7 @@
     </div>
 </section>
 
-<section class="education">
+<section class="education fade-in">
     <div class="container">
         <div class="section-header">
             <h2>Education & Qualifications</h2>
@@ -652,7 +682,7 @@
     </div>
 </section>
 
-<section id="services" class="services">
+<section id="services" class="services fade-in">
     <div class="container">
         <div class="section-header">
             <h2>Our Services</h2>
@@ -669,7 +699,7 @@
     </div>
 </section>
 
-<section id="Book Appointment" class="Book Appointment">
+<section id="Book Appointment" class="Book Appointment fade-in">
     <div class="container">
         <div class="section-header">
             <h2>Talk to Us</h2>
@@ -693,7 +723,7 @@
     </div>
 </section>
 
-<section id="Visit Clinic" class="Visit Clinic">
+<section id="Visit Clinic" class="Visit Clinic fade-in">
     <div class="container">
         <div class="section-header">
             <h2>Contact Us</h2>
@@ -734,12 +764,35 @@
     const navLinks = document.getElementById('navLinks');
     hamburger.addEventListener('click', () => {
         navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active');
     });
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
         });
     });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+    };
+    
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-in').forEach(section => {
+        observer.observe(section);
+    });
+
 </script>
 </body>
 </html>

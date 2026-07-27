@@ -584,14 +584,6 @@
             }
         }
     
-        @media (prefers-reduced-motion: reduce) {
-            .fade-in {
-                transition: none !important;
-                transform: none !important;
-                opacity: 1 !important;
-            }
-        }
-        
         /* Fade-in animations */
         .fade-in {
             opacity: 0;
@@ -601,6 +593,13 @@
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
         }
     </style>
 </head>

@@ -31,7 +31,7 @@ function scheduledSlots(day, now = new Date()) {
     return slots;
 }
 
-async function sendTelegram({ id, start, name, phone }) {
+async function sendTelegram({ id, start, name, phone, reason }) {
     const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
     const response = await fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
         method: 'POST',
@@ -44,7 +44,8 @@ async function sendTelegram({ id, start, name, phone }) {
                 'Patient mobile: ' + phone,
                 'Requested time: ' + indiaDateTime.format(new Date(start)) + ' IST',
                 'Booking reference: ' + id,
-            ].join('\n'),
+                reason ? 'Reason: ' + reason : null,
+            ].filter(Boolean).join('\n'),
             disable_web_page_preview: true,
         }),
         cache: 'no-store',
@@ -67,13 +68,15 @@ async function submitRequest(request) {
         return json({ error: 'Invalid booking details.' }, 400);
     }
 
-    const { id, start, name, phone } = payload ?? {};
+    const { id, start, name, phone, reason } = payload ?? {};
     const patientName = typeof name === 'string' ? name.trim() : '';
+    const visitReason = typeof reason === 'string' ? reason.trim() : '';
     const patientPhone = typeof phone === 'string' ? phone.replace(/[\s()-]/g, '') : '';
     if (typeof id !== 'string' || !uuidPattern.test(id)
         || typeof start !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\.000Z$/.test(start)
         || !validDate(start.slice(0, 10)) || !Number.isFinite(Date.parse(start))
         || patientName.length < 2 || patientName.length > 80 || /[\x00-\x1f\x7f]/.test(patientName)
+        || visitReason.length > 120 || /[\x00-\x1f\x7f]/.test(visitReason)
         || !/^(?:\+91)?[6-9]\d{9}$/.test(patientPhone)) {
         return json({ error: 'Enter your name, a valid Indian mobile number, and a scheduled time.' }, 400);
     }
@@ -83,7 +86,7 @@ async function submitRequest(request) {
     }
 
     try {
-        if (await sendTelegram({ id, start, name: patientName, phone: '+91' + patientPhone.slice(-10) })) {
+        if (await sendTelegram({ id, start, name: patientName, phone: '+91' + patientPhone.slice(-10), reason: visitReason })) {
             return json({ id, start }, 201);
         }
     } catch {

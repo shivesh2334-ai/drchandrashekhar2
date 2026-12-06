@@ -40,36 +40,53 @@
     </div>
 </section>
 
-<section id="book-appointment" aria-labelledby="booking-heading">
-    <div class="section-header">
-        <h2 id="booking-heading">Book an appointment</h2>
-        <p>Choose a date and time in IST. The clinic will confirm availability.</p>
+<section id="book-appointment" aria-label="Appointment booking">
+    <div id="booking-flow">
+        <div class="section-header">
+            <p class="booking-label">Clinic visit</p>
+            <h2 id="booking-heading">Book an Appointment</h2>
+            <p>Choose a date and time in IST. The clinic will confirm availability.</p>
+        </div>
+        <form id="booking-form" class="booking-form">
+            <fieldset id="booking-fields" disabled>
+                <input id="booking-date" type="date" aria-label="Appointment date" hidden>
+                <div id="booking-times" hidden>
+                    <h3 id="booking-times-heading" class="booking-label">Scheduled times</h3>
+                    <div id="booking-time-options" class="booking-time-options" role="group" aria-labelledby="booking-times-heading"></div>
+                </div>
+                <p id="booking-availability" class="booking-message" role="status"></p>
+                <button id="booking-continue" class="booking-action" type="button" hidden>Continue to Book</button>
+                <fieldset id="booking-patient" disabled hidden>
+                    <label for="booking-name">Full name
+                        <input id="booking-name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+                    </label>
+                    <label for="booking-phone">Mobile number
+                        <input id="booking-phone" type="tel" autocomplete="tel" maxlength="20" required>
+                    </label>
+                    <label for="booking-reason">Reason for visit (optional)
+                        <input id="booking-reason" type="text" maxlength="120" placeholder="e.g. Follow-up consultation">
+                    </label>
+                    <p class="booking-message">These details are sent to the clinic’s private Telegram chat.</p>
+                    <button id="booking-submit" class="booking-action" type="submit">Confirm Appointment</button>
+                </fieldset>
+                <p id="booking-error" class="booking-message" role="alert"></p>
+            </fieldset>
+        </form>
     </div>
-    <form id="booking-form" class="booking-form">
-        <fieldset id="booking-fields" disabled>
-            <div class="booking-grid">
-                <label for="booking-date">Appointment date
-                    <input id="booking-date" type="date" required>
-                </label>
-                <label for="booking-time">Scheduled time
-                    <select id="booking-time" required disabled>
-                        <option value="">Choose a date first</option>
-                    </select>
-                </label>
-                <label for="booking-name">Full name
-                    <input id="booking-name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
-                </label>
-                <label for="booking-phone">Indian mobile number
-                    <input id="booking-phone" type="tel" autocomplete="tel" maxlength="20" required>
-                </label>
-            </div>
-            <p class="booking-message">Your name and mobile number are sent to the clinic’s private Telegram chat.</p>
-            <button id="booking-submit" type="submit" disabled>Request appointment</button>
-        </fieldset>
-        <p id="booking-availability" class="booking-message" role="status"></p>
-        <p id="booking-error" class="booking-message" role="alert"></p>
-        <p id="booking-confirmation" class="booking-message" role="status"></p>
-    </form>
+    <div id="booking-slip" class="booking-slip" hidden>
+        <div class="booking-slip-header">
+            <h2 class="booking-label" id="booking-slip-heading" tabindex="-1">Appointment Request</h2>
+            <p id="booking-reference"></p>
+        </div>
+        <dl>
+            <div><dt>Patient</dt><dd id="booking-slip-patient"></dd></div>
+            <div><dt>Clinic</dt><dd>North West Heart Centre</dd></div>
+            <div><dt>Date</dt><dd id="booking-slip-date"></dd></div>
+            <div><dt>Time</dt><dd id="booking-slip-time"></dd></div>
+        </dl>
+        <p>Your request was sent. The clinic will confirm your appointment.</p>
+        <button id="booking-another" class="booking-action booking-secondary" type="button">Book another appointment</button>
+    </div>
     <noscript>Online booking requires JavaScript. You can also use Call Us below.</noscript>
 </section>
 

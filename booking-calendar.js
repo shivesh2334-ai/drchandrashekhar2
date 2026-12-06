@@ -24,7 +24,7 @@
         month: 'long', year: 'numeric', timeZone: 'UTC',
     });
     const dayFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'full', timeZone: 'UTC' });
-    let month = date.value.slice(0, 7);
+    let month = date.min.slice(0, 7);
 
     function shiftMonth(key, offset) {
         const value = new Date(key + '-01T00:00:00Z');

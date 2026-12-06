@@ -153,11 +153,15 @@ main > section + section {
     html { scroll-behavior: auto; }
 }
 
-.booking-form {
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: .75rem;
-    background: var(--card);
+#book-appointment [hidden] { display: none !important; }
+
+.booking-label {
+    margin-bottom: .35rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pine);
 }
 
 .booking-form fieldset {
@@ -167,47 +171,100 @@ main > section + section {
     border: 0;
 }
 
-.booking-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
+.booking-time-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
 }
 
-.booking-grid label {
+.booking-time-options button {
+    min-height: 44px;
+    padding: .4rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: .875rem;
+}
+
+.booking-time-options button[aria-pressed="true"] { background: var(--pine); color: var(--paper); }
+
+#booking-patient {
+    display: grid;
+    gap: .75rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--card);
+}
+
+#booking-patient label {
     display: grid;
     gap: .25rem;
     font-size: .875rem;
     font-weight: 600;
 }
 
-.booking-grid :is(input, select), #booking-submit {
+#booking-patient input, .booking-action {
     min-width: 0;
     width: 100%;
     min-height: 44px;
     border: 1px solid var(--line);
     border-radius: .5rem;
-    padding: .5rem .65rem;
+    padding: .5rem .75rem;
     font: inherit;
 }
 
-.booking-grid :is(input, select) { background: var(--paper); color: var(--ink); }
-.booking-grid :is(input, select):focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
-#booking-submit { margin-top: 1rem; background: var(--pine); color: var(--paper); font-weight: 600; }
-#booking-submit:disabled { opacity: .65; }
+#booking-patient input { background: var(--paper); color: var(--ink); }
+#booking-patient input:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+.booking-action {
+    background: var(--pine);
+    color: var(--paper);
+    font-weight: 600;
+}
+
+#booking-continue { margin-top: 1rem; background: var(--ink); }
+.booking-action:disabled { opacity: .65; }
 .booking-message { font-size: .875rem; overflow-wrap: anywhere; }
 .booking-message:not(:empty) { margin-top: .75rem; }
 #booking-error { color: #8b2f25; }
-#booking-confirmation:not(:empty) {
-    padding: .75rem;
-    border: 1px solid var(--pine);
-    border-radius: .5rem;
-    color: var(--pine);
-    background: var(--paper);
+
+.booking-slip {
+    max-width: 24rem;
+    margin-inline: auto;
+    text-align: center;
 }
 
-@media (max-width: 30rem) {
-    .booking-grid { grid-template-columns: 1fr; }
+.booking-slip-header {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: .75rem .75rem 0 0;
+    padding: 1rem;
 }
+
+.booking-slip-header .booking-label { color: inherit; }
+#booking-reference { overflow-wrap: anywhere; }
+.booking-slip dl {
+    margin: 0 0 .9rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0 0 .75rem .75rem;
+    background: var(--card);
+}
+
+.booking-slip dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-block: .2rem;
+    text-align: left;
+}
+
+.booking-slip dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.booking-slip > p { font-size: .875rem; }
+.booking-secondary { margin-top: .9rem; background: var(--paper); color: var(--ink); }
 
 .booking-calendar {
     margin-bottom: 1rem;

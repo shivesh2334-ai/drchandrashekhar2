@@ -1,36 +1,43 @@
 (() => {
-    const form = document.getElementById('booking-form');
-    const fields = document.getElementById('booking-fields');
-    const date = document.getElementById('booking-date');
-    const time = document.getElementById('booking-time');
-    const name = document.getElementById('booking-name');
-    const phone = document.getElementById('booking-phone');
-    const submit = document.getElementById('booking-submit');
-    const availability = document.getElementById('booking-availability');
-    const error = document.getElementById('booking-error');
-    const confirmation = document.getElementById('booking-confirmation');
+    const byId = id => document.getElementById(id);
+    const form = byId('booking-form');
+    const fields = byId('booking-fields');
+    const date = byId('booking-date');
+    const times = byId('booking-times');
+    const options = byId('booking-time-options');
+    const patient = byId('booking-patient');
+    const name = byId('booking-name');
+    const phone = byId('booking-phone');
+    const reason = byId('booking-reason');
+    const next = byId('booking-continue');
+    const submit = byId('booking-submit');
+    const availability = byId('booking-availability');
+    const error = byId('booking-error');
+    const flow = byId('booking-flow');
+    const slip = byId('booking-slip');
     const zone = 'Asia/Kolkata';
-    const dateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: zone });
+    const dayKey = new Intl.DateTimeFormat('sv-SE', { timeZone: zone });
+    const dayFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'full', timeZone: zone });
     const timeFormat = new Intl.DateTimeFormat('en-IN', {
         hour: 'numeric', minute: '2-digit', timeZone: zone,
     });
-    const appointmentFormat = new Intl.DateTimeFormat('en-IN', {
-        dateStyle: 'full', timeStyle: 'short', timeZone: zone,
-    });
     let lookup;
+    let selected;
     let lastSubmission;
 
-    function setDateBounds() {
-        const today = new Date();
-        date.min = dateFormat.format(today);
-        date.max = dateFormat.format(new Date(+today + 30 * 86400000));
+    function resetSlot() {
+        selected = undefined;
+        options.replaceChildren();
+        times.hidden = true;
+        next.hidden = true;
+        patient.hidden = true;
+        patient.disabled = true;
     }
 
     async function loadSlots() {
         lookup?.abort();
-        submit.disabled = true;
-        time.disabled = true;
-        time.replaceChildren(new Option('Choose a date first', ''));
+        resetSlot();
+        error.textContent = '';
         availability.textContent = '';
         if (!date.value || !date.validity.valid) return;
 
@@ -50,12 +57,17 @@
                 return;
             }
 
-            time.replaceChildren(new Option('Choose a scheduled time', ''));
+            byId('booking-times-heading').textContent = 'Scheduled times — ' + dayFormat.format(new Date(result.slots[0]));
             for (const start of result.slots) {
-                time.add(new Option(timeFormat.format(new Date(start)), start));
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.start = start;
+                button.setAttribute('aria-pressed', 'false');
+                button.textContent = timeFormat.format(new Date(start));
+                options.append(button);
             }
-            time.disabled = false;
-            availability.textContent = result.slots.length + ' scheduled times. The clinic will confirm availability.';
+            availability.textContent = '';
+            times.hidden = false;
         } catch {
             if (!signal.aborted) {
                 availability.textContent = 'Scheduled times could not be loaded. Try another date or call the clinic.';
@@ -63,26 +75,34 @@
         }
     }
 
-    setDateBounds();
-    date.value = date.min;
+    const today = new Date();
+    date.min = dayKey.format(today);
+    date.max = dayKey.format(new Date(+today + 30 * 86400000));
     fields.disabled = false;
-    date.addEventListener('focus', setDateBounds);
-    date.addEventListener('change', () => {
+    date.addEventListener('change', loadSlots);
+
+    options.addEventListener('click', event => {
+        const button = event.target.closest('button[data-start]');
+        if (!button) return;
+        options.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', 'true');
+        selected = button.dataset.start;
         error.textContent = '';
-        confirmation.textContent = '';
-        void loadSlots();
+        next.hidden = !patient.hidden;
     });
-    time.addEventListener('change', () => {
-        submit.disabled = !time.value;
-        confirmation.textContent = '';
-        error.textContent = '';
+
+    next.addEventListener('click', () => {
+        next.hidden = true;
+        patient.hidden = false;
+        patient.disabled = false;
+        name.focus();
     });
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (fields.disabled || time.disabled || !form.reportValidity()) return;
+        if (fields.disabled || patient.disabled || !selected || !form.reportValidity()) return;
 
-        const payload = { start: time.value, name: name.value.trim(), phone: phone.value.trim() };
+        const payload = { start: selected, name: name.value.trim(), phone: phone.value.trim(), reason: reason.value.trim() };
         const submission = JSON.stringify(payload);
         if (lastSubmission?.payload !== submission) {
             lastSubmission = { payload: submission, id: crypto.randomUUID() };
@@ -91,7 +111,6 @@
         fields.disabled = true;
         submit.textContent = 'Sending…';
         error.textContent = '';
-        confirmation.textContent = '';
         try {
             const response = await fetch('/api/bookings', {
                 method: 'POST',
@@ -100,25 +119,34 @@
             });
             const result = await response.json();
             if (!response.ok) {
-                error.textContent = result.error;
                 if (response.status === 409) await loadSlots();
+                error.textContent = result.error;
                 return;
             }
 
-            const when = appointmentFormat.format(new Date(result.start));
-            confirmation.textContent = 'Appointment request sent for ' + when + ' IST. Reference: ' + result.id
-                + '. The clinic will confirm your appointment.';
-            name.value = '';
-            phone.value = '';
-            lastSubmission = undefined;
-            await loadSlots();
+            const start = new Date(result.start);
+            byId('booking-reference').textContent = result.id;
+            byId('booking-slip-patient').textContent = payload.name;
+            byId('booking-slip-date').textContent = dayFormat.format(start);
+            byId('booking-slip-time').textContent = timeFormat.format(start) + ' IST';
+            flow.hidden = true;
+            slip.hidden = false;
+            byId('booking-slip-heading').focus();
         } catch {
             error.textContent = 'We could not verify delivery. Please call the clinic with reference ' + lastSubmission.id + '.';
         } finally {
             fields.disabled = false;
-            submit.textContent = 'Request appointment';
+            submit.textContent = 'Confirm Appointment';
         }
     });
 
-    void loadSlots();
+    byId('booking-another').addEventListener('click', () => {
+        form.reset();
+        lastSubmission = undefined;
+        slip.hidden = true;
+        flow.hidden = false;
+        date.dispatchEvent(new Event('change'));
+        byId('booking-heading').setAttribute('tabindex', '-1');
+        byId('booking-heading').focus();
+    });
 })();

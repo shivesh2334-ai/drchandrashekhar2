@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--pine); outline-
     font: 600 1.125rem/1.2 var(--serif);
 }
 
-.logo i, .info-item > i, .service-card > i { color: var(--pine); }
+.logo i, .info-item > i { color: var(--pine); }
 .nav-links, .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
 .nav-links { margin: 0; padding: 0; list-style: none; align-items: center; }
 .nav-links a, .footer-links a, .bottom-nav a { text-decoration: none; }
@@ -125,18 +125,18 @@ main > section + section {
 .section-header { margin-bottom: 1.125rem; }
 .section-header h2 { font: 600 1.375rem/1.25 var(--serif); }
 .section-subtitle, .about-content p { margin-top: .5rem; }
-.section-subtitle, .about-content p, .service-card p, .edu-card p, .info-item p {
+.section-subtitle, .about-content p, .edu-card p, .info-item p {
     font-size: .875rem;
     color: var(--muted);
 }
 
-.contact-cards, .services-grid, .contact-grid {
+.contact-cards, .contact-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .875rem;
 }
 
-.contact-card, .service-card, .contact-info {
+.contact-card, .contact-info {
     padding: 1rem;
     border: 1px solid var(--line);
     border-radius: .75rem;
@@ -149,7 +149,7 @@ main > section + section {
 .contact-card .btn:hover { background: var(--card); }
 .contact-card .btn:focus-visible, .footer a:focus-visible { outline-color: var(--paper); }
 
-.about-content h3, .edu-card h3, .service-card h3, .info-item h3 { font-size: .9375rem; font-weight: 600; }
+.about-content h3, .edu-card h3, .info-item h3 { font-size: .9375rem; font-weight: 600; }
 .stats { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1rem; }
 .stat-item { padding: .45rem .8rem; background: var(--card); border-radius: .5rem; }
 .stat-number { font: 500 .875rem/1.5 var(--mono); color: var(--pine-dark); }
@@ -161,9 +161,6 @@ main > section + section {
 .edu-card > i { position: absolute; left: -.5rem; top: .15rem; background: var(--paper); color: var(--pine); }
 .edu-card h3 { overflow-wrap: anywhere; }
 
-.service-card { background: var(--card); }
-.service-card h3 { margin-top: .4rem; }
-.service-card p { margin-top: .25rem; }
 
 .contact-info { display: grid; gap: 1rem; }
 .info-item { display: flex; align-items: baseline; gap: .65rem; }
@@ -244,7 +241,7 @@ main > section + section {
 }
 
 @media (max-width: 28rem) {
-    .contact-cards, .services-grid { grid-template-columns: 1fr; }
+    .contact-cards { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

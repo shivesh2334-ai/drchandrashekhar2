@@ -31,13 +31,12 @@ function scheduledSlots(day, now = new Date()) {
     return slots;
 }
 
-async function sendTelegram({ id, start, name, phone, reason }) {
-    const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
-    const response = await fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+async function sendTelegram({ id, start, name, phone, reason }, { token, chatId }) {
+    const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
+            chat_id: chatId,
             text: [
                 '🩺 North West Heart Centre — Appointment Request',
                 'Patient: ' + name,
@@ -51,10 +50,18 @@ async function sendTelegram({ id, start, name, phone, reason }) {
         cache: 'no-store',
         signal: AbortSignal.timeout(5000),
     });
-    return response.ok && (await response.json()).ok === true;
+    const result = await response.json().catch(() => null);
+    if (response.ok && result?.ok === true) return null;
+
+    const description = typeof result?.description === 'string' ? result.description.toLowerCase() : '';
+    if (response.status === 401 || response.status === 404) return 'invalid_bot_token';
+    if (description.includes('chat not found')) return 'chat_not_found';
+    if (response.status === 403) return 'bot_cannot_message_chat';
+    if (response.status === 429) return 'telegram_rate_limit';
+    return 'telegram_http_' + response.status;
 }
 
-async function submitRequest(request) {
+async function submitRequest(request, telegram) {
     if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') {
         return json({ error: 'Use the booking form to submit your appointment request.' }, 415);
     }
@@ -85,15 +92,17 @@ async function submitRequest(request) {
         return json({ error: 'This time is outside the current booking schedule. Please choose another time.' }, 409);
     }
 
+    let failure;
     try {
-        if (await sendTelegram({ id, start, name: patientName, phone: '+91' + patientPhone.slice(-10), reason: visitReason })) {
-            return json({ id, start }, 201);
-        }
-    } catch {
-        // Delivery may be uncertain after a network timeout.
+        failure = await sendTelegram({
+            id, start, name: patientName, phone: '+91' + patientPhone.slice(-10), reason: visitReason,
+        }, telegram);
+        if (!failure) return json({ id, start }, 201);
+    } catch (error) {
+        failure = error?.name === 'TimeoutError' ? 'telegram_timeout' : 'telegram_network_error';
     }
 
-    console.error('Telegram delivery could not be verified for appointment request', id);
+    console.error('Telegram delivery could not be verified', { reference: id, failure });
     return json({ error: 'We could not verify that your request reached the clinic. Please call the clinic with reference ' + id + '.' }, 502);
 }
 
@@ -102,12 +111,16 @@ export default {
         if (!['GET', 'POST'].includes(request.method)) {
             return new Response(null, { status: 405, headers: { Allow: 'GET, POST' } });
         }
-        const onlineBooking = Boolean(process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_CHAT_ID?.trim());
+        const telegram = {
+            token: process.env.TELEGRAM_BOT_TOKEN?.trim(),
+            chatId: process.env.TELEGRAM_CHAT_ID?.trim(),
+        };
+        const onlineBooking = Boolean(telegram.token && telegram.chatId);
         if (request.method === 'POST') {
             if (!onlineBooking) {
                 return json({ error: 'Online appointment requests are currently unavailable. Please call the clinic.' }, 503);
             }
-            return submitRequest(request);
+            return submitRequest(request, telegram);
         }
         const day = new URL(request.url).searchParams.get('date') ?? '';
         if (!validDate(day)) return json({ error: 'Choose a valid appointment date.' }, 400);

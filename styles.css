@@ -152,3 +152,59 @@ main > section + section {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }
+
+.booking-form {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--card);
+}
+
+.booking-form fieldset {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    border: 0;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.booking-grid label {
+    display: grid;
+    gap: .25rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.booking-grid :is(input, select), #booking-submit {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    padding: .5rem .65rem;
+    font: inherit;
+}
+
+.booking-grid :is(input, select) { background: var(--paper); color: var(--ink); }
+.booking-grid :is(input, select):focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+#booking-submit { margin-top: 1rem; background: var(--pine); color: var(--paper); font-weight: 600; }
+#booking-submit:disabled { opacity: .65; }
+.booking-message { font-size: .875rem; overflow-wrap: anywhere; }
+.booking-message:not(:empty) { margin-top: .75rem; }
+#booking-error { color: #8b2f25; }
+#booking-confirmation:not(:empty) {
+    padding: .75rem;
+    border: 1px solid var(--pine);
+    border-radius: .5rem;
+    color: var(--pine);
+    background: var(--paper);
+}
+
+@media (max-width: 30rem) {
+    .booking-grid { grid-template-columns: 1fr; }
+}

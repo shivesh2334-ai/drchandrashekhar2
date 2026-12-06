@@ -15,6 +15,7 @@
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="styles.css">
+    <script src="booking.js" defer></script>
 </head>
 <body>
 
@@ -36,6 +37,38 @@
             <h2>MD, DM (Cardiology) , FACC(USA) , FESC (Europe) , FSCAI (USA) , FCSI </h2>
         </div>
     </div>
+</section>
+
+<section id="book-appointment" aria-labelledby="booking-heading">
+    <div class="section-header">
+        <h2 id="booking-heading">Book an appointment</h2>
+        <p>Choose a date and an available time. All times are in IST.</p>
+    </div>
+    <form id="booking-form" class="booking-form">
+        <fieldset id="booking-fields" disabled>
+            <div class="booking-grid">
+                <label for="booking-date">Appointment date
+                    <input id="booking-date" type="date" required>
+                </label>
+                <label for="booking-time">Available time
+                    <select id="booking-time" required disabled>
+                        <option value="">Choose a date first</option>
+                    </select>
+                </label>
+                <label for="booking-name">Full name
+                    <input id="booking-name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+                </label>
+                <label for="booking-phone">Indian mobile number
+                    <input id="booking-phone" type="tel" autocomplete="tel" maxlength="20" required>
+                </label>
+            </div>
+            <button id="booking-submit" type="submit" disabled>Confirm appointment</button>
+        </fieldset>
+        <p id="booking-availability" class="booking-message" role="status"></p>
+        <p id="booking-error" class="booking-message" role="alert"></p>
+        <p id="booking-confirmation" class="booking-message" role="status"></p>
+    </form>
+    <noscript>Online booking requires JavaScript. You can also use Call Us below.</noscript>
 </section>
 
 <section id="about" class="about">
@@ -68,7 +101,7 @@
 
 <section id="visit-clinic" class="visit-clinic">
     <div class="container">
-        <div class="section-header" id="book-appointment">
+        <div class="section-header">
             <h2>Contact Us</h2>
         </div>
         <div class="contact-grid">
@@ -94,7 +127,7 @@
 
 <nav class="bottom-nav" aria-label="Site navigation and contact actions">
     <div class="bottom-nav-inner">
-        <a href="#home"><i class="fas fa-home" aria-hidden="true"></i>Home</a>
+        <a href="#book-appointment"><i class="fas fa-calendar-check" aria-hidden="true"></i>Book</a>
         <a href="#about"><i class="fas fa-user-md" aria-hidden="true"></i>About</a>
         <a href="https://wa.me/918368068204" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
         <a href="tel:+918368068204"><i class="fas fa-phone" aria-hidden="true"></i>Call Us</a>

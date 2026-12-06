@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Dr. Chandrashekar | Best Interventional Cardiologist in Delhi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Vercel Web Analytics -->
@@ -14,653 +14,80 @@
         };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f0f7ff;
-            color: #1a2c3e;
-            scroll-behavior: smooth;
-            line-height: 1.5;
-        }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* modern blue/white medical theme */
-        :root {
-            --primary: #0a5c8e;
-            --primary-dark: #074268;
-            --primary-light: #eef5fc;
-            --accent: #0284c7;
-            --white: #ffffff;
-            --gray-light: #f8fafc;
-            --gray-border: #e2edf2;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
-            --shadow-lg: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
-        }
-
-        /* navbar */
-        .navbar {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(2px);
-            box-shadow: var(--shadow-sm);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--gray-border);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .logo i {
-            font-size: 1.8rem;
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            font-weight: 500;
-            color: #1e2f3d;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .btn-talk {
-            background: var(--primary);
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 40px;
-            transition: all 0.2s;
-        }
-
-        .btn-talk:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
-        }
-
-        .hamburger {
-            --gap: 5px;
-            --height: 2px;
-            display: none;
-            flex-direction: column;
-            gap: var(--gap);
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: var(--height);
-            background: var(--primary);
-            transition: 0.2s;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: translateY(calc(var(--gap) + var(--height))) rotate(45deg);
-        }
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger.active span:nth-child(3) {
-            transform: translateY(calc((var(--gap) + var(--height)) * -1)) rotate(-45deg);
-        }
-
-        /* hero */
-        .hero {
-            background: linear-gradient(135deg, #eef5fc 0%, #ffffff 100%);
-            padding: 80px 0 100px;
-            position: relative;
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .hero-text h1 {
-            font-size: 3.2rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 8px;
-        }
-
-        .hero-text h2 {
-            font-size: 1.6rem;
-            font-weight: 500;
-            color: #2c4b66;
-            margin-bottom: 20px;
-        }
-
-        .slogan {
-            font-size: 1.2rem;
-            color: #2d4a6e;
-            margin-bottom: 32px;
-        }
-
-        .highlight {
-            background: #d9effa;
-            color: var(--primary-dark);
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 40px;
-            display: inline-block;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 8px rgba(10, 92, 142, 0.2);
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: scale(1.02);
-        }
-
-        .btn-whatsapp {
-            background: #25D366;
-            color: white;
-            box-shadow: 0 4px 8px rgba(37, 211, 102, 0.2);
-        }
-
-        .btn-whatsapp:hover {
-            background: #20b859;
-            transform: scale(1.02);
-        }
-
-        /* section headers */
-        .section-header {
-            text-align: center;
-            margin-bottom: 48px;
-        }
-
-        .section-header h2 {
-            font-size: 2.2rem;
-            color: var(--primary-dark);
-            margin-bottom: 12px;
-        }
-
-        .underline {
-            width: 70px;
-            height: 3px;
-            background: var(--accent);
-            margin: 0 auto;
-            border-radius: 4px;
-        }
-
-        .section-subtitle {
-            color: #4a627a;
-            margin-top: 12px;
-        }
-
-        /* about grid */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .about-image {
-            border-radius: 32px;
-            height: 380px;
-            overflow: hidden;
-            box-shadow: var(--shadow-md);
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .about-content h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: #1a3b50;
-        }
-
-        .about-content p {
-            margin-bottom: 18px;
-            color: #2c4a6e;
-            line-height: 1.6;
-        }
-
-        .stats {
-            display: flex;
-            gap: 32px;
-            margin-top: 32px;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            display: block;
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: #5a6f84;
-        }
-
-        /* education cards */
-        .education-grid, .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 32px;
-            margin-top: 20px;
-        }
-
-        .edu-card, .service-card {
-            background: var(--white);
-            border-radius: 28px;
-            padding: 32px 24px;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.25s;
-            border: 1px solid var(--gray-border);
-        }
-
-        .edu-card:hover, .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: #cde5f0;
-        }
-
-        .edu-card i, .service-card i {
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 20px;
-        }
-
-        .edu-card h3, .service-card h3 {
-            margin-bottom: 12px;
-            font-size: 1.4rem;
-            color: var(--primary-dark);
-        }
-
-        /* talk to us */
-        .talk-to-us {
-            background: var(--primary-light);
-            border-radius: 48px;
-            margin: 60px auto;
-            padding: 60px 0;
-        }
-
-        .contact-cards {
-            display: flex;
-            gap: 40px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .contact-card {
-            background: white;
-            border-radius: 36px;
-            padding: 40px 32px;
-            min-width: 260px;
-            text-align: center;
-            box-shadow: var(--shadow-md);
-            transition: 0.2s;
-            border: 1px solid #e0eff7;
-        }
-
-        .contact-card i {
-            font-size: 2.8rem;
-            margin-bottom: 20px;
-        }
-
-        .phone-card i {
-            color: var(--primary);
-        }
-
-        .whatsapp-card i {
-            color: #25D366;
-        }
-
-        .phone-number {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin: 16px 0;
-            letter-spacing: -0.3px;
-        }
-
-        .contact-card .btn {
-            margin-top: 8px;
-        }
-
-        /* contact section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            background: white;
-            border-radius: 32px;
-            padding: 32px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid #e2edf2;
-        }
-
-        .info-item {
-            display: flex;
-            gap: 18px;
-            margin-bottom: 32px;
-        }
-
-        .info-item i {
-            font-size: 1.6rem;
-            color: var(--accent);
-            margin-top: 4px;
-        }
-
-        .info-item h3 {
-            font-size: 1.2rem;
-            margin-bottom: 6px;
-            color: var(--primary-dark);
-        }
-
-        .info-item a {
-            color: #1e2f3d;
-            text-decoration: none;
-        }
-
-        .map-container {
-            min-height: 300px;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            min-height: 320px;
-        }
-
-        /* footer */
-        .footer {
-            background: #f1f9fe;
-            margin-top: 70px;
-            padding: 40px 0 20px;
-            border-top: 1px solid #d7e7f0;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 28px;
-        }
-
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .footer-brand i {
-            font-size: 1.8rem;
-            color: var(--primary);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .footer-links a {
-            text-decoration: none;
-            color: #2c4b66;
-        }
-
-        .footer-social a {
-            background: white;
-            border-radius: 50%;
-            width: 42px;
-            height: 42px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 6px;
-            color: var(--primary);
-            font-size: 1.2rem;
-            box-shadow: var(--shadow-sm);
-            transition: 0.2s;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            margin-top: 32px;
-            font-size: 0.8rem;
-            color: #5f7d9a;
-        }
-
-        /* floating buttons */
-        .floating-actions {
-            position: fixed;
-            bottom: 28px;
-            right: 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            z-index: 99;
-        }
-
-        .fab {
-            background: white;
-            width: 56px;
-            height: 56px;
-            border-radius: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-            font-size: 1.6rem;
-            transition: 0.2s;
-            text-decoration: none;
-        }
-
-        .fab-call {
-            color: var(--primary);
-            border: 1px solid #cae1ef;
-        }
-
-        .fab-whatsapp {
-            color: #25D366;
-            border: 1px solid #dcfce7;
-        }
-
-        .fab:hover {
-            transform: scale(1.08);
-        }
-
-        /* responsive */
-        @media (max-width: 850px) {
-            .nav-links {
-                display: none;
-            }
-            .hamburger {
-                display: flex;
-            }
-            .nav-links.active {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background: white;
-                padding: 2rem;
-                gap: 1.5rem;
-                box-shadow: 0 12px 20px rgba(0,0,0,0.05);
-                border-bottom: 1px solid #e2edf2;
-            }
-            .about-grid, .contact-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-text h1 {
-                font-size: 2.3rem;
-            }
-            .section-header h2 {
-                font-size: 1.8rem;
-            }
-        }
-
-        @media (max-width: 550px) {
-            .container {
-                padding: 0 18px;
-            }
-            .stats {
-                flex-direction: column;
-                gap: 1.5rem;
-                align-items: center;
-            }
-            .contact-card {
-                width: 100%;
-            }
-            .hero-buttons {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .hero-buttons .btn {
-                width: 100%;
-                justify-content: center;
-                padding: 14px 20px;
-            }
-        }
-    
-        /* Fade-in animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .fade-in {
-                transition: none;
-                transform: none;
-                opacity: 1;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<nav class="navbar">
+<header class="navbar">
     <div class="nav-container">
         <div class="logo">
             <i class="fas fa-heartbeat"></i>
             <span>Dr. Chandrashekar</span>
         </div>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#book-appointment">Contact</a></li>
-            <li><a href="#talk-to-us" class="btn-talk">Talk to Us</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <nav aria-label="Site navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#visit-clinic">Contact</a></li>
+                <li><a href="#book-appointment" class="btn-talk">Talk to Us</a></li>
+            </ul>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-controls="navLinks" aria-label="Open navigation menu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
         </button>
     </div>
-</nav>
+</header>
 
+<main>
 <section id="home" class="hero">
     <div class="hero-content">
+        <img class="profile-photo" src="Images/CS-1.JPG" alt="Dr. Chandrashekar">
         <div class="hero-text">
             <h1>Dr. Chandrashekar</h1>
             <h2>MD, DM (Cardiology) , FACC(USA) , FESC (Europe) , FSCAI (USA) , FCSI </h2>
-            <p class="slogan">Interventional Cardiologist with <span class="highlight">26,000+ procedures</span> and <span class="highlight">26+ years</span> of excellence</p>
-            <div class="hero-buttons">
-                <a href="tel:+918368068204" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
-                <a href="https://wa.me/918368068204" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+    <div class="hero-details">
+        <p class="slogan">Interventional Cardiologist with <span class="highlight">26,000+ procedures</span> and <span class="highlight">26+ years</span> of excellence</p>
+        <div class="hero-buttons">
+            <a href="tel:+918368068204" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+            <a href="https://wa.me/918368068204" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+<section id="book-appointment" class="book-appointment">
+    <div class="container">
+        <div class="section-header">
+            <h2>Talk to Us</h2>
+            <p class="section-subtitle">We're here to help. Reach out to us anytime.</p>
+        </div>
+        <div class="contact-cards">
+            <div class="contact-card phone-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Call Us</h3>
+                <p class="phone-number">+91 83680 68204</p>
+                <a href="tel:+918368068204" class="btn btn-primary">Call Now</a>
+            </div>
+            <div class="contact-card whatsapp-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <p class="phone-number">+91 83680 68204</p>
+                <a href="https://wa.me/918368068204" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Send Message</a>
             </div>
         </div>
     </div>
 </section>
 
-<section id="about" class="about fade-in">
+<section id="about" class="about">
     <div class="container">
         <div class="section-header">
             <h2>About Dr. Chandrashekar</h2>
-            <div class="underline"></div>
         </div>
         <div class="about-grid">
-            <div class="about-image">
-                <img src="Images/CS-1.JPG" alt="Dr. Chandrashekar" />
-            </div>
             <div class="about-content">
                 <h3>Leading Interventional Cardiologist in Delhi</h3>
                 <p>Dr. Chandrashekar is a highly experienced Interventional Cardiologist with over <strong>26+ years</strong> of experience in advanced cardiology. He has performed more than <strong>26,000 cardiac procedures</strong> with exceptional precision and patient-centric care.</p>
@@ -684,11 +111,10 @@
     </div>
 </section>
 
-<section class="education fade-in">
+<section class="education">
     <div class="container">
         <div class="section-header">
             <h2>Education & Qualifications</h2>
-            <div class="underline"></div>
         </div>
         <div class="education-grid">
             <div class="edu-card"><i class="fas fa-graduation-cap"></i><h3>DM(Cardiology),FACC,FESC,FSCAI,FCSI</h3><p>G.B. Pant Hospital, Delhi, 2004</p></div>
@@ -698,11 +124,10 @@
     </div>
 </section>
 
-<section id="services" class="services fade-in">
+<section id="services" class="services">
     <div class="container">
         <div class="section-header">
             <h2>Our Services</h2>
-            <div class="underline"></div>
         </div>
         <div class="services-grid">
             <div class="service-card"><i class="fas fa-heart"></i><h3>Interventional Cardiology</h3><p>Advanced angioplasty, stenting, rotational atherectomy, and complex coronary interventions.</p></div>
@@ -715,108 +140,72 @@
     </div>
 </section>
 
-<section id="book-appointment" class="book-appointment fade-in">
-    <div class="container">
-        <div class="section-header">
-            <h2>Talk to Us</h2>
-            <div class="underline"></div>
-            <p class="section-subtitle">We're here to help. Reach out to us anytime.</p>
-        </div>
-        <div class="contact-cards">
-            <div class="contact-card phone-card">
-                <i class="fas fa-phone-alt"></i>
-                <h3>Call Us</h3>
-                <p class="phone-number">+91 83680 68204</p>
-                <a href="tel:+918368068204" class="btn btn-primary">Call Now</a>
-            </div>
-            <div class="contact-card whatsapp-card">
-                <i class="fab fa-whatsapp"></i>
-                <h3>WhatsApp</h3>
-                <p class="phone-number">+91 83680 68204</p>
-                <a href="https://wa.me/918368068204" target="_blank" class="btn btn-whatsapp">Send Message</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="visit-clinic" class="visit-clinic fade-in">
+<section id="visit-clinic" class="visit-clinic">
     <div class="container">
         <div class="section-header">
             <h2>Contact Us</h2>
-            <div class="underline"></div>
         </div>
         <div class="contact-grid">
             <div class="contact-info">
                 <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><h3>Clinic Address</h3><p>North West Heart Centre</p><p>Flat - 11/4A, Pocket B, Near Jai Mata Mandir</p><p>Phase 3, Ashok Vihar III</p><p>Ashok Vihar, New Delhi, Delhi - 110052</p></div></div>
                 <div class="info-item"><i class="fas fa-phone"></i><div><h3>Phone</h3><p><a href="tel:+918368068204">+91 83680 68204</a></p></div></div>
-                <div class="info-item"><i class="fab fa-whatsapp"></i><div><h3>WhatsApp</h3><p><a href="https://wa.me/918368068204" target="_blank">+91 83680 68204</a></p></div></div>
+                <div class="info-item"><i class="fab fa-whatsapp"></i><div><h3>WhatsApp</h3><p><a href="https://wa.me/918368068204" target="_blank" rel="noopener noreferrer">+91 83680 68204</a></p></div></div>
                 <div class="info-item"><i class="fas fa-clock"></i><div><h3>Clinic Timings</h3><p>Mon - Sat: Morning 9 AM -11:00 AM Evening :6:00 PM- 8 PM </p></div></div>
             </div>
             <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3499.234!2d77.164!3d28.695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d02f3f1b8b9f5%3A0x1e7b8f9a5c3d4e7!2sAshok%20Vihar%2C%20Delhi!5e0!3m2!1sen!2sin!4v1650000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <iframe title="Map of Ashok Vihar, Delhi" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3499.234!2d77.164!3d28.695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d02f3f1b8b9f5%3A0x1e7b8f9a5c3d4e7!2sAshok%20Vihar%2C%20Delhi!5e0!3m2!1sen!2sin!4v1650000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
     </div>
 </section>
 
+</main>
+
 <footer class="footer">
     <div class="container">
         <div class="footer-content">
             <div class="footer-brand"><i class="fas fa-heartbeat"></i><span>Dr. Chandrashekar</span><p>MD, DM (Cardiology) ,FACC (USA) ,FESC ( EUROPE) ,FSCAI (USA) ,FCSI </p></div>
-            <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
-            <div class="footer-social"><a href="tel:+918368068204"><i class="fas fa-phone"></i></a><a href="https://wa.me/918368068204" target="_blank"><i class="fab fa-whatsapp"></i></a></div>
+            <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#visit-clinic">Contact</a></div>
+            <div class="footer-social"><a href="tel:+918368068204" aria-label="Call Now"><i class="fas fa-phone"></i></a><a href="https://wa.me/918368068204" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></div>
         </div>
         <div class="footer-bottom"><p>&copy; 2024 Dr. Chandrashekar. All rights reserved.</p></div>
     </div>
 </footer>
 
-<div class="floating-actions">
-    <a href="tel:+918368068204" class="fab fab-call" title="Call Now"><i class="fas fa-phone"></i></a>
-    <a href="https://wa.me/918368068204" target="_blank" class="fab fab-whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-</div>
+<nav class="bottom-nav" aria-label="Quick actions">
+    <div class="bottom-nav-inner">
+        <a href="#about"><i class="fas fa-user-md" aria-hidden="true"></i>About</a>
+        <a href="#book-appointment"><i class="fas fa-calendar-check" aria-hidden="true"></i>Talk to Us</a>
+        <a href="https://wa.me/918368068204" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+        <a href="tel:+918368068204"><i class="fas fa-phone" aria-hidden="true"></i>Call Us</a>
+        <a href="#visit-clinic"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Contact</a>
+    </div>
+</nav>
 
 <script>
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
-    function toggleMenu() {
-        const isActive = navLinks.classList.toggle('active');
-        hamburger.classList.toggle('active');
-        hamburger.setAttribute('aria-expanded', isActive);
-        hamburger.setAttribute('aria-label', isActive ? 'Close navigation menu' : 'Open navigation menu');
+
+    function setMenuOpen(isOpen) {
+        navLinks.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+        hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     }
 
-    hamburger.addEventListener('click', toggleMenu);
-    
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            hamburger.classList.remove('active');
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.setAttribute('aria-label', 'Open navigation menu');
-        });
+    hamburger.addEventListener('click', () => {
+        setMenuOpen(hamburger.getAttribute('aria-expanded') === 'false');
     });
 
-    // Intersection Observer for fade-in animations
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15
-    };
-    
-    const sectionObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-    
-    document.querySelectorAll('.fade-in').forEach(section => {
-        sectionObserver.observe(section);
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
     });
 
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            if (hamburger.offsetWidth) hamburger.focus();
+        }
+    });
 </script>
 </body>
 </html>

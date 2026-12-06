@@ -208,3 +208,45 @@ main > section + section {
 @media (max-width: 30rem) {
     .booking-grid { grid-template-columns: 1fr; }
 }
+
+.booking-calendar {
+    margin-bottom: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: var(--paper);
+    overflow: hidden;
+}
+
+.booking-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: .35rem;
+}
+
+.booking-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.booking-calendar-grid[aria-hidden] {
+    background: var(--pine);
+    color: var(--paper);
+    font-size: .8rem;
+    padding-block: .25rem;
+}
+
+.booking-calendar button {
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+}
+
+.booking-calendar-header button { width: 44px; }
+.booking-calendar-grid button[aria-pressed="true"] { background: var(--pine); color: var(--paper); }
+.booking-calendar button:disabled { opacity: .4; }
+.booking-calendar button:focus-visible { outline-offset: -3px; }

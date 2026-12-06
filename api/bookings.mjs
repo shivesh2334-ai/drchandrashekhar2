@@ -31,19 +31,23 @@ async function database(path, method, body, prefer) {
 }
 
 async function notifyDoctor(id, start) {
+    const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
+    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return false;
+
     try {
-        const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
         const response = await fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 chat_id: TELEGRAM_CHAT_ID,
                 text: [
-                    'New appointment — North West Heart Centre',
-                    indiaDateTime.format(new Date(start)) + ' IST',
+                    '🩺 North West Heart Centre — New Appointment',
+                    'Date and time: ' + indiaDateTime.format(new Date(start)) + ' IST',
                     'Booking reference: ' + id,
                 ].join('\n'),
+                disable_web_page_preview: true,
             }),
+            cache: 'no-store',
             signal: AbortSignal.timeout(5000),
         });
         if (!response.ok || !(await response.json()).ok) throw new Error('Telegram rejected the notification');
@@ -106,7 +110,7 @@ export default {
         if (!['GET', 'POST'].includes(request.method)) {
             return new Response(null, { status: 405, headers: { Allow: 'GET, POST' } });
         }
-        if (!['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID']
+        if (!['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY']
             .every(key => process.env[key])) {
             return json({ error: 'Online booking is currently unavailable. Please call the clinic.' }, 503);
         }

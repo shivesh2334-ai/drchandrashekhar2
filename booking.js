@@ -36,7 +36,7 @@
 
         lookup = new AbortController();
         const { signal } = lookup;
-        availability.textContent = 'Checking availability…';
+        availability.textContent = 'Loading scheduled times…';
         try {
             const response = await fetch('/api/bookings?date=' + encodeURIComponent(date.value), { signal });
             const result = await response.json();
@@ -46,19 +46,19 @@
                 return;
             }
             if (!result.slots.length) {
-                availability.textContent = 'No appointments are available on this date. Choose another day.';
+                availability.textContent = 'No scheduled times on this date. Choose another day.';
                 return;
             }
 
-            time.replaceChildren(new Option('Choose an available time', ''));
+            time.replaceChildren(new Option('Choose a scheduled time', ''));
             for (const start of result.slots) {
                 time.add(new Option(timeFormat.format(new Date(start)), start));
             }
             time.disabled = false;
-            availability.textContent = result.slots.length + ' available time slots.';
+            availability.textContent = result.slots.length + ' scheduled times. The clinic will confirm availability.';
         } catch {
             if (!signal.aborted) {
-                availability.textContent = 'Availability is temporarily unavailable. Try another date or call the clinic.';
+                availability.textContent = 'Scheduled times could not be loaded. Try another date or call the clinic.';
             }
         }
     }
@@ -89,7 +89,7 @@
         }
 
         fields.disabled = true;
-        submit.textContent = 'Confirming…';
+        submit.textContent = 'Sending…';
         error.textContent = '';
         confirmation.textContent = '';
         try {
@@ -106,17 +106,17 @@
             }
 
             const when = appointmentFormat.format(new Date(result.start));
-            confirmation.textContent = 'Appointment booked for ' + when + ' IST. Reference: ' + result.id + '.'
-                + (result.notified ? '' : ' We could not verify the clinic notification. Please call the clinic with your reference.');
+            confirmation.textContent = 'Appointment request sent for ' + when + ' IST. Reference: ' + result.id
+                + '. The clinic will confirm your appointment.';
             name.value = '';
             phone.value = '';
             lastSubmission = undefined;
             await loadSlots();
         } catch {
-            error.textContent = 'We could not check the booking result. Retry with the same details or call the clinic.';
+            error.textContent = 'We could not verify delivery. Please call the clinic with reference ' + lastSubmission.id + '.';
         } finally {
             fields.disabled = false;
-            submit.textContent = 'Confirm appointment';
+            submit.textContent = 'Request appointment';
         }
     });
 

@@ -43,7 +43,7 @@
 <section id="book-appointment" aria-labelledby="booking-heading">
     <div class="section-header">
         <h2 id="booking-heading">Book an appointment</h2>
-        <p>Choose a date and an available time. All times are in IST.</p>
+        <p>Choose a date and time in IST. The clinic will confirm availability.</p>
     </div>
     <form id="booking-form" class="booking-form">
         <fieldset id="booking-fields" disabled>
@@ -51,7 +51,7 @@
                 <label for="booking-date">Appointment date
                     <input id="booking-date" type="date" required>
                 </label>
-                <label for="booking-time">Available time
+                <label for="booking-time">Scheduled time
                     <select id="booking-time" required disabled>
                         <option value="">Choose a date first</option>
                     </select>
@@ -63,7 +63,8 @@
                     <input id="booking-phone" type="tel" autocomplete="tel" maxlength="20" required>
                 </label>
             </div>
-            <button id="booking-submit" type="submit" disabled>Confirm appointment</button>
+            <p class="booking-message">Your name and mobile number are sent to the clinic’s private Telegram chat.</p>
+            <button id="booking-submit" type="submit" disabled>Request appointment</button>
         </fieldset>
         <p id="booking-availability" class="booking-message" role="status"></p>
         <p id="booking-error" class="booking-message" role="alert"></p>

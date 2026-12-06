@@ -1,3 +1,4 @@
+const indiaDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' });
 const indiaDateTime = new Intl.DateTimeFormat('en-IN', {
     dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Kolkata',
 });
@@ -13,62 +14,48 @@ function validDate(date) {
     return Number.isFinite(+parsed) && parsed.toISOString().slice(0, 10) === date;
 }
 
-async function database(path, method, body, prefer) {
-    const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY: key } = process.env;
-    const response = await fetch(new URL('/rest/v1/' + path, SUPABASE_URL), {
-        method,
-        headers: {
-            apikey: key,
-            Authorization: 'Bearer ' + key,
-            'Content-Type': 'application/json',
-            ...(prefer && { Prefer: prefer }),
-        },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(6000),
-    });
-    if (!response.ok) throw new Error('Booking database request failed');
-    return response.status === 204 ? null : response.json();
+// Easy My Care's schedule-based slot generation using this clinic's own hours.
+function scheduledSlots(day, now = new Date()) {
+    const today = indiaDate.format(now);
+    const lastDate = indiaDate.format(new Date(+now + 30 * 86400000));
+    const midnight = new Date(day + 'T00:00:00+05:30');
+    if (day < today || day > lastDate || new Date(day).getUTCDay() === 0) return [];
+
+    const slots = [];
+    for (const [opens, closes] of [[9 * 60, 11 * 60], [18 * 60, 20 * 60]]) {
+        for (let minute = opens; minute < closes; minute += 15) {
+            const start = new Date(+midnight + minute * 60000);
+            if (start > now) slots.push(start.toISOString());
+        }
+    }
+    return slots;
 }
 
-async function notifyDoctor(id, start) {
+async function sendTelegram({ id, start, name, phone }) {
     const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
-    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return false;
-
-    try {
-        const response = await fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: TELEGRAM_CHAT_ID,
-                text: [
-                    '🩺 North West Heart Centre — New Appointment',
-                    'Date and time: ' + indiaDateTime.format(new Date(start)) + ' IST',
-                    'Booking reference: ' + id,
-                ].join('\n'),
-                disable_web_page_preview: true,
-            }),
-            cache: 'no-store',
-            signal: AbortSignal.timeout(5000),
-        });
-        if (!response.ok || !(await response.json()).ok) throw new Error('Telegram rejected the notification');
-    } catch {
-        console.error('Telegram notification failed for booking', id);
-        return false;
-    }
-
-    try {
-        await database('clinic_bookings?id=eq.' + id, 'PATCH', {
-            telegram_notified_at: new Date().toISOString(),
-        }, 'return=minimal');
-    } catch {
-        console.error('Telegram notification status could not be saved for booking', id);
-    }
-    return true;
+    const response = await fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: [
+                '🩺 North West Heart Centre — Appointment Request',
+                'Patient: ' + name,
+                'Patient mobile: ' + phone,
+                'Requested time: ' + indiaDateTime.format(new Date(start)) + ' IST',
+                'Booking reference: ' + id,
+            ].join('\n'),
+            disable_web_page_preview: true,
+        }),
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000),
+    });
+    return response.ok && (await response.json()).ok === true;
 }
 
-async function reserve(request) {
-    if (!request.headers.get('Content-Type')?.startsWith('application/json')) {
-        return json({ error: 'Use the booking form to submit your appointment.' }, 415);
+async function submitRequest(request) {
+    if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') {
+        return json({ error: 'Use the booking form to submit your appointment request.' }, 415);
     }
 
     let payload;
@@ -88,21 +75,23 @@ async function reserve(request) {
         || !validDate(start.slice(0, 10)) || !Number.isFinite(Date.parse(start))
         || patientName.length < 2 || patientName.length > 80 || /[\x00-\x1f\x7f]/.test(patientName)
         || !/^(?:\+91)?[6-9]\d{9}$/.test(patientPhone)) {
-        return json({ error: 'Enter your name, a valid Indian mobile number, and an available time.' }, 400);
+        return json({ error: 'Enter your name, a valid Indian mobile number, and a scheduled time.' }, 400);
     }
 
-    const booking = await database('rpc/clinic_book_slot', 'POST', {
-        p_id: id, p_start: start, p_name: patientName,
-        p_phone: '+91' + patientPhone.slice(-10),
-    });
-
-    if (booking.status === 'unavailable' || booking.status === 'conflict') {
-        return json({ error: 'This time is no longer available. Please choose another slot.' }, 409);
+    if (!scheduledSlots(indiaDate.format(new Date(start))).includes(start)) {
+        return json({ error: 'This time is outside the current booking schedule. Please choose another time.' }, 409);
     }
 
-    const created = booking.status === 'created';
-    const notified = created ? await notifyDoctor(id, start) : booking.notified;
-    return json({ id, start, notified }, created ? 201 : 200);
+    try {
+        if (await sendTelegram({ id, start, name: patientName, phone: '+91' + patientPhone.slice(-10) })) {
+            return json({ id, start }, 201);
+        }
+    } catch {
+        // Delivery may be uncertain after a network timeout.
+    }
+
+    console.error('Telegram delivery could not be verified for appointment request', id);
+    return json({ error: 'We could not verify that your request reached the clinic. Please call the clinic with reference ' + id + '.' }, 502);
 }
 
 export default {
@@ -110,19 +99,12 @@ export default {
         if (!['GET', 'POST'].includes(request.method)) {
             return new Response(null, { status: 405, headers: { Allow: 'GET, POST' } });
         }
-        if (!['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY']
-            .every(key => process.env[key])) {
-            return json({ error: 'Online booking is currently unavailable. Please call the clinic.' }, 503);
+        if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
+            return json({ error: 'Online appointment requests are currently unavailable. Please call the clinic.' }, 503);
         }
-        try {
-            if (request.method === 'POST') return await reserve(request);
-            const date = new URL(request.url).searchParams.get('date');
-            if (!validDate(date ?? '')) return json({ error: 'Choose a valid appointment date.' }, 400);
-            const rows = await database('rpc/clinic_open_slots', 'POST', { p_day: date });
-            return json({ slots: rows.map(row => new Date(row.starts_at).toISOString()) });
-        } catch {
-            console.error('Booking service request failed');
-            return json({ error: 'The booking service is temporarily unavailable. Please try again or call the clinic.' }, 503);
-        }
+        if (request.method === 'POST') return submitRequest(request);
+        const day = new URL(request.url).searchParams.get('date') ?? '';
+        if (!validDate(day)) return json({ error: 'Choose a valid appointment date.' }, 400);
+        return json({ slots: scheduledSlots(day) });
     },
 };

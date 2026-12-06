@@ -102,12 +102,15 @@ export default {
         if (!['GET', 'POST'].includes(request.method)) {
             return new Response(null, { status: 405, headers: { Allow: 'GET, POST' } });
         }
-        if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
-            return json({ error: 'Online appointment requests are currently unavailable. Please call the clinic.' }, 503);
+        const onlineBooking = Boolean(process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_CHAT_ID?.trim());
+        if (request.method === 'POST') {
+            if (!onlineBooking) {
+                return json({ error: 'Online appointment requests are currently unavailable. Please call the clinic.' }, 503);
+            }
+            return submitRequest(request);
         }
-        if (request.method === 'POST') return submitRequest(request);
         const day = new URL(request.url).searchParams.get('date') ?? '';
         if (!validDate(day)) return json({ error: 'Choose a valid appointment date.' }, 400);
-        return json({ slots: scheduledSlots(day) });
+        return json({ slots: scheduledSlots(day), onlineBooking });
     },
 };

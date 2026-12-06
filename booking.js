@@ -13,6 +13,7 @@
     const submit = byId('booking-submit');
     const availability = byId('booking-availability');
     const error = byId('booking-error');
+    const call = byId('booking-call');
     const flow = byId('booking-flow');
     const slip = byId('booking-slip');
     const zone = 'Asia/Kolkata';
@@ -23,10 +24,13 @@
     });
     let lookup;
     let selected;
+    let onlineBooking = false;
     let lastSubmission;
 
     function resetSlot() {
         selected = undefined;
+        onlineBooking = false;
+        call.hidden = true;
         options.replaceChildren();
         times.hidden = true;
         next.hidden = true;
@@ -66,7 +70,9 @@
                 button.textContent = timeFormat.format(new Date(start));
                 options.append(button);
             }
+            onlineBooking = result.onlineBooking === true;
             availability.textContent = '';
+            call.hidden = onlineBooking;
             times.hidden = false;
         } catch {
             if (!signal.aborted) {
@@ -88,7 +94,7 @@
         button.setAttribute('aria-pressed', 'true');
         selected = button.dataset.start;
         error.textContent = '';
-        next.hidden = !patient.hidden;
+        next.hidden = !onlineBooking || !patient.hidden;
     });
 
     next.addEventListener('click', () => {
@@ -100,7 +106,7 @@
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (fields.disabled || patient.disabled || !selected || !form.reportValidity()) return;
+        if (!onlineBooking || fields.disabled || patient.disabled || !selected || !form.reportValidity()) return;
 
         const payload = { start: selected, name: name.value.trim(), phone: phone.value.trim(), reason: reason.value.trim() };
         const submission = JSON.stringify(payload);
@@ -119,7 +125,7 @@
             });
             const result = await response.json();
             if (!response.ok) {
-                if (response.status === 409) await loadSlots();
+                if (response.status === 409 || response.status === 503) await loadSlots();
                 error.textContent = result.error;
                 return;
             }

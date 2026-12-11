@@ -307,3 +307,15 @@ main > section + section {
 .booking-calendar-grid button[aria-pressed="true"] { background: var(--pine); color: var(--paper); }
 .booking-calendar button:disabled { opacity: .4; }
 .booking-calendar button:focus-visible { outline-offset: -3px; }
+
+.learning i { color: var(--pine); margin-right: .4rem; font-size: 1.05rem; }
+.learning .fa-youtube { color: #b32323; }
+.learning > p, .learning ul { color: var(--muted); }
+.learning ul, .profiles { display: flex; flex-wrap: wrap; gap: .65rem; padding: 0; margin: .75rem 0 0; }
+.learning li { list-style: none; background: var(--card); padding: .45rem .85rem; border-radius: 1rem; font-size: .9rem; }
+.learning details, .learning a { display: block; border-top: 1px solid var(--line); padding: .9rem 0; overflow-wrap: anywhere; }
+.learning summary, .learning a { color: var(--pine); font-weight: 600; cursor: pointer; }
+.learning details p { white-space: pre-wrap; margin-top: .85rem; }
+.profiles { margin: 0 0 1.3rem; gap: .6rem 1.3rem; font-size: .9rem; }
+.profiles span { color: var(--card); }
+.profiles a:focus-visible { outline-color: white; }

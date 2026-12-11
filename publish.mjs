@@ -8,7 +8,10 @@ function link(value, hosts, label) {
   return '<a target="_blank" rel="noopener noreferrer" href="'+escape(url.href)+'">'+escape(label)+' ↗</a>';
 }
 const yt = ['youtube.com','youtu.be'];
-const videos = config.videos.map(({title,url})=>link(url,yt,title)).join('');
+const first = config.videos[0] && new URL(config.videos[0].url);
+const id = first && (first.searchParams.get('v') || first.pathname.split('/').filter(Boolean).pop());
+const player = id && /^[\w-]{11}$/.test(id) ? '<iframe loading="lazy" title="Featured YouTube video" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:.75rem;margin-bottom:1rem" src="https://www.youtube-nocookie.com/embed/'+id+'" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' : '';
+const videos = player + config.videos.map(({title,url})=>link(url,yt,title)).join('');
 const channel = config.youtube ? link(config.youtube,['youtube.com'],'Visit YouTube channel') : '';
 const articles = readdirSync('posts').filter(f=>f.endsWith('.txt')).sort().reverse().map(file=>{
   const [title,...lines] = read('posts/'+file).trim().split(/\r?\n/);

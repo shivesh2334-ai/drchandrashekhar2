@@ -2,5 +2,10 @@
   "youtube": "https://www.youtube.com/@milichandra",
   "linkedin": "",
   "x": "https://x.com/chandra_mamc",
-  "videos": []
+  "videos": [
+    {
+      "title": "Watch on YouTube",
+      "url": "https://youtu.be/6qpIEE2E-V4"
+    }
+  ]
 }
